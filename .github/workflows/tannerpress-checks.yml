@@ -1,0 +1,17 @@
+name: TannerPress checks
+on:
+  pull_request:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tannerpress-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  workflows:
+    uses: tannerpresscorp/workflows/.github/workflows/shared-checks.yml@3eebf02886c9c9ed5c5b8c61d63e0036b92c8baa
